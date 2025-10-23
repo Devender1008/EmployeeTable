@@ -1,0 +1,122 @@
+<!--  
+<div style="max-width: 800px; margin: 20px auto; font-family: system-ui;">
+  <h2>Employee Management</h2>
+
+  <table width="100%" cellpadding="6" *ngIf="employees.length">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Firstname</th>
+        <th>Lastname</th>
+        <th>Gender</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let e of employees">
+        <td>{{ e.empid }}</td>
+        <td>{{ e.firstname }}</td>
+        <td>{{ e.lastname }}</td>
+        <td>{{ e.gender }}</td>
+        <td>
+          <button (click)="edit(e)">Edit</button>
+          <button (click)="delete(e.empid)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!employees.length">No employees found.</p>
+
+  <hr>
+
+  <h3>{{ editingId ? 'Update Employee' : 'Add Employee' }}</h3>
+  <form (ngSubmit)="save()">
+    <label>Firstname:</label>
+    <input [(ngModel)]="model.firstname" name="firstname" required>
+    &nbsp;
+    <label>Lastname:</label>
+    <input [(ngModel)]="model.lastname" name="lastname" required>
+    &nbsp;
+    <label>Gender:</label>
+    <input [(ngModel)]="model.gender" name="gender" required>
+
+    <div style="margin-top: 8px;">
+      <button type="submit">{{ editingId ? 'Update' : 'Add' }}</button>
+      <button type="button" (click)="reset()" *ngIf="editingId">Cancel</button>
+    </div>
+  </form>
+</div>
+-->
+<div class="container mt-5">
+  <h2 class="text-center mb-4 fw-bold">Employee Management</h2>
+
+  <!-- Add / Edit Employee Form -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-primary text-white fw-semibold">
+      {{ editingId == null ? 'Add Employee' : 'Edit Employee #' + editingId }}
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="save()" class="row g-3 align-items-center">
+        <div class="col-md-4">
+          <label class="form-label">Firstname</label>
+          <input type="text" [(ngModel)]="model.firstname" name="firstname" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Lastname</label>
+          <input type="text" [(ngModel)]="model.lastname" name="lastname" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Gender</label>
+          <input type="text" [(ngModel)]="model.gender" name="gender" class="form-control" required>
+        </div>
+
+        <div class="col-12 text-end mt-3">
+          <button type="submit" class="btn btn-success me-2">
+            {{ editingId == null ? 'Add Employee' : 'Update Employee' }}
+          </button>
+          <button *ngIf="editingId != null" type="button" class="btn btn-secondary" (click)="reset()">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Employees Table -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white fw-semibold">Employees</div>
+    <div class="card-body p-0">
+      <table class="table table-striped table-hover mb-0">
+        <thead class="table-dark text-center">
+          <tr>
+            <th>ID</th>
+            <th>Firstname</th>
+            <th>Lastname</th>
+            <th>Gender</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody class="align-middle text-center">
+          <tr *ngFor="let e of employees">
+            <td>{{ e.empid }}</td>
+            <td>{{ e.firstname }}</td>
+            <td>{{ e.lastname }}</td>
+            <td>{{ e.gender }}</td>
+            <td>
+              <button class="btn btn-sm btn-primary me-2" (click)="edit(e)">
+                <i class="bi bi-pencil-square"></i> Edit
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="remove(e.empid)">
+                <i class="bi bi-trash"></i> Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div *ngIf="!employees.length" class="text-center py-3 text-muted">
+        No employees found.
+      </div>
+    </div>
+  </div>
+</div>
